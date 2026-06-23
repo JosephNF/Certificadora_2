@@ -15,20 +15,53 @@ export function SponsorRegistration() {
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    alert(
-      "Cadastro de patrocinador enviado com sucesso! Nossa equipe entrará em contato em breve.",
-    );
-    setFormData({
-      companyName: "",
-      contactName: "",
-      email: "",
-      phone: "",
-      website: "",
-      interests: [],
-      message: "",
-    });
+
+    try {
+      // 1. Faz a chamada para a API que criamos no Next.js
+      const response = await fetch('/api/sponsor', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        // Aqui mapeamos as suas variáveis em inglês para o formato que a API espera
+        body: JSON.stringify({
+          companyName: formData.companyName,
+          contactName: formData.contactName,
+          email: formData.email,
+          phone: formData.phone, 
+          websiteEmpresa: formData.website,
+          objetivos: formData.interests, 
+          observacoes: formData.message,
+        }),
+      });
+
+      const resultado = await response.json();
+
+      // 2. Se a API responder que deu certo, avisa o usuário e limpa o formulário
+      if (resultado.success) {
+        alert(
+          "Deu certo.",
+        );
+        
+        setFormData({
+          companyName: "",
+          contactName: "",
+          email: "",
+          phone: "",
+          website: "",
+          interests: [],
+          message: "",
+        });
+      } else {
+        alert("Houve um erro ao enviar os dados. Tente novamente.");
+      }
+
+    } catch (error) {
+      console.error("Erro ao enviar o formulário:", error);
+      alert("Erro de conexão. Verifique sua internet.");
+    }
   };
 
   const handleChange = (
