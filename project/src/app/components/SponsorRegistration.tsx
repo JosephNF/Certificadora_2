@@ -42,7 +42,7 @@ export function SponsorRegistration() {
       // 2. Se a API responder que deu certo, avisa o usuário e limpa o formulário
       if (resultado.success) {
         alert(
-          "Deu certo.",
+          "O envio foi bem sucedido. Nossa equipe entrará em contato em breve.",
         );
         
         setFormData({
@@ -69,10 +69,27 @@ export function SponsorRegistration() {
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
     >,
   ) => {
+    const { name, value } = e.target;
+
+    // Intercepta apenas o campo de telefone
+    const valorFinal = name === "phone" ? formatarTelefone(value) : value;
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value,
+      [name]: valorFinal,
     });
+  };
+
+  const formatarTelefone = (value: string): string => {
+    if (!value) return "";
+    const apenasNumeros = value.replace(/\D/g, "");
+    const numerosLimitados = apenasNumeros.slice(0, 11);
+
+    if (numerosLimitados.length <= 2) return `(${numerosLimitados}`;
+    if (numerosLimitados.length <= 6) return `(${numerosLimitados.slice(0, 2)}) ${numerosLimitados.slice(2)}`;
+    if (numerosLimitados.length > 10) {
+      return `(${numerosLimitados.slice(0, 2)}) ${numerosLimitados.slice(2, 7)}-${numerosLimitados.slice(7)}`;
+    }
+    return `(${numerosLimitados.slice(0, 2)}) ${numerosLimitados.slice(2, 6)}-${numerosLimitados.slice(6)}`;
   };
 
   const handleCheckboxChange = (interest: string) => {
@@ -287,6 +304,8 @@ export function SponsorRegistration() {
                     name="phone"
                     required
                     value={formData.phone}
+                    minLength={14}
+                    maxLength={15}
                     onChange={handleChange}
                     className="w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-colors"
                     placeholder="(11) 98765-4321"
