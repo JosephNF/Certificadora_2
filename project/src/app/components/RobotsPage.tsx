@@ -1,38 +1,31 @@
+'use client';
+
 import { Cpu, Zap, Shield, Settings, Trophy } from "lucide-react";
+import { useEffect, useState } from "react";
 
 export function RobotsPage() {
-  const robots = [
-    {
-      id: 1,
-      name: "Titan X-1",
-      category: "Combate",
-      weight: "15 kg",
-      year: "2026",
-      description: "Robô de combate equipado com sistema de ataque frontal e blindagem reforçada.",
-      features: ["Blindagem de titânio", "Motor 24V", "Controle remoto 2.4GHz", "Bateria Li-Po 5000mAh"],
-      achievements: ["1º lugar - Campeonato Nacional 2025", "Melhor Design - RoboCup 2025"],
-    },
-    {
-      id: 2,
-      name: "Velocity Pro",
-      category: "Velocidade",
-      weight: "8 kg",
-      year: "2025",
-      description: "Projetado para competições de velocidade com tração nas quatro rodas e aerodinâmica otimizada.",
-      features: ["Tração 4x4", "Velocidade máx. 45 km/h", "Sensores ultrassônicos", "Chassis em fibra de carbono"],
-      achievements: ["2º lugar - Speed Challenge 2025", "Recorde de velocidade - 44.8 km/h"],
-    },
-    {
-      id: 3,
-      name: "Navigator AI",
-      category: "Autônomo",
-      weight: "12 kg",
-      year: "2024",
-      description: "Robô autônomo com inteligência artificial para navegação e tomada de decisões.",
-      features: ["Visão computacional", "LIDAR 360°", "IA para pathfinding", "Processador Raspberry Pi 5"],
-      achievements: ["1º lugar - Autonomous Challenge 2024", "Prêmio Inovação Tecnológica"],
-    },
-  ];
+  const [robots, setRobots] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const loadData = async () => {
+      try {
+        const response = await fetch('/data/robots.json');
+        if (response.ok) {
+          const data = await response.json();
+          setRobots(data);
+        }
+      } catch (error) {
+        console.error('Erro ao carregar dados:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadData();
+  }, []);
+
+  if (loading) return <div className="py-16 text-center">Carregando...</div>;
 
   const getIcon = (category: string) => {
     switch (category) {
@@ -106,7 +99,7 @@ export function RobotsPage() {
                 <div className="mb-6">
                   <h3 className="text-lg font-semibold mb-3">Características</h3>
                   <ul className="space-y-2">
-                    {robot.features.map((feature, idx) => (
+                    {robot.features.map((feature: string, idx: number) => (
                       <li key={idx} className="flex items-start gap-2">
                         <span className="text-blue-500 mt-1">•</span>
                         <span className="text-gray-300">{feature}</span>
@@ -118,7 +111,7 @@ export function RobotsPage() {
                 <div>
                   <h3 className="text-lg font-semibold mb-3">Conquistas</h3>
                   <div className="space-y-2">
-                    {robot.achievements.map((achievement, idx) => (
+                    {robot.achievements.map((achievement: string, idx: number) => (
                       <div key={idx} className="flex items-center gap-2">
                         <Trophy size={16} className="text-yellow-500" />
                         <span className="text-gray-300 text-sm">{achievement}</span>

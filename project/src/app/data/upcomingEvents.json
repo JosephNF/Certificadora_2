@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "title": "Campeonato Nacional de Robótica 2026",
+    "date": "15-17 de Junho, 2026",
+    "location": "São Paulo, SP",
+    "category": "Múltiplas Categorias",
+    "status": "Inscrições Abertas"
+  },
+  {
+    "id": 2,
+    "title": "RoboCup International",
+    "date": "20-25 de Agosto, 2026",
+    "location": "Tóquio, Japão",
+    "category": "Autônomo",
+    "status": "Classificatórias"
+  },
+  {
+    "id": 3,
+    "title": "Battle Bots Brazil",
+    "date": "10-12 de Setembro, 2026",
+    "location": "Rio de Janeiro, RJ",
+    "category": "Combate",
+    "status": "Confirmado"
+  }
+]

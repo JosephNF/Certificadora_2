@@ -1,0 +1,56 @@
+[
+  {
+    "id": 3,
+    "name": "Beatriz Santos",
+    "role": "Gerente de Projetos",
+    "image": null
+  },
+  {
+    "id": 4,
+    "name": "Diego Oliveira",
+    "role": "Líder de Programação",
+    "image": null
+  },
+  {
+    "id": 5,
+    "name": "Fernanda Costa",
+    "role": "Líder de Mecânica",
+    "image": null
+  },
+  {
+    "id": 6,
+    "name": "Gabriel Alves",
+    "role": "Líder de Eletrônica",
+    "image": null
+  },
+  {
+    "id": 7,
+    "name": "Helena Rocha",
+    "role": "Designer",
+    "image": null
+  },
+  {
+    "id": 8,
+    "name": "Igor Ferreira",
+    "role": "Desenvolvedor",
+    "image": null
+  },
+  {
+    "id": 9,
+    "name": "Julia Martins",
+    "role": "Engenheira Mecânica",
+    "image": null
+  },
+  {
+    "id": 10,
+    "name": "Lucas Pereira",
+    "role": "Engenheiro Eletrônico",
+    "image": null
+  },
+  {
+    "id": 11,
+    "name": "Mariana Lima",
+    "role": "Analista de Dados",
+    "image": null
+  }
+]

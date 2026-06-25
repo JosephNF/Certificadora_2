@@ -1,77 +1,38 @@
+'use client';
+
 import { User } from "lucide-react";
+import { useEffect, useState } from "react";
 
 export function MembersPage() {
-  const leadership = [
-    {
-      id: 1,
-      name: "Ana Silva",
-      role: "Presidente",
-      image: null,
-    },
-    {
-      id: 2,
-      name: "Carlos Mendes",
-      role: "Vice-Presidente",
-      image: null,
-    },
-  ];
+  const [leadership, setLeadership] = useState<any[]>([]);
+  const [members, setMembers] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const members = [
-    {
-      id: 3,
-      name: "Beatriz Santos",
-      role: "Gerente de Projetos",
-      image: null,
-    },
-    {
-      id: 4,
-      name: "Diego Oliveira",
-      role: "Líder de Programação",
-      image: null,
-    },
-    {
-      id: 5,
-      name: "Fernanda Costa",
-      role: "Líder de Mecânica",
-      image: null,
-    },
-    {
-      id: 6,
-      name: "Gabriel Alves",
-      role: "Líder de Eletrônica",
-      image: null,
-    },
-    {
-      id: 7,
-      name: "Helena Rocha",
-      role: "Designer",
-      image: null,
-    },
-    {
-      id: 8,
-      name: "Igor Ferreira",
-      role: "Desenvolvedor",
-      image: null,
-    },
-    {
-      id: 9,
-      name: "Julia Martins",
-      role: "Engenheira Mecânica",
-      image: null,
-    },
-    {
-      id: 10,
-      name: "Lucas Pereira",
-      role: "Engenheiro Eletrônico",
-      image: null,
-    },
-    {
-      id: 11,
-      name: "Mariana Lima",
-      role: "Analista de Dados",
-      image: null,
-    },
-  ];
+  useEffect(() => {
+    const loadData = async () => {
+      try {
+        const [leadershipRes, membersRes] = await Promise.all([
+          fetch('/data/leadership.json'),
+          fetch('/data/members.json'),
+        ]);
+
+        if (leadershipRes.ok && membersRes.ok) {
+          const leadershipData = await leadershipRes.json();
+          const membersData = await membersRes.json();
+          setLeadership(leadershipData);
+          setMembers(membersData);
+        }
+      } catch (error) {
+        console.error('Erro ao carregar dados:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadData();
+  }, []);
+
+  if (loading) return <div className="py-16 text-center">Carregando...</div>;
 
   return (
     <div className="py-16">

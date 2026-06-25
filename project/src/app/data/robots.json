@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "name": "Titan X-1",
+    "category": "Combate",
+    "weight": "15 kg",
+    "year": "2026",
+    "description": "Robô de combate equipado com sistema de ataque frontal e blindagem reforçada.",
+    "features": [
+      "Blindagem de titânio",
+      "Motor 24V",
+      "Controle remoto 2.4GHz",
+      "Bateria Li-Po 5000mAh"
+    ],
+    "achievements": [
+      "1º lugar - Campeonato Nacional 2025",
+      "Melhor Design - RoboCup 2025"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Velocity Pro",
+    "category": "Velocidade",
+    "weight": "8 kg",
+    "year": "2025",
+    "description": "Projetado para competições de velocidade com tração nas quatro rodas e aerodinâmica otimizada.",
+    "features": [
+      "Tração 4x4",
+      "Velocidade máx. 45 km/h",
+      "Sensores ultrassônicos",
+      "Chassis em fibra de carbono"
+    ],
+    "achievements": [
+      "2º lugar - Speed Challenge 2025",
+      "Recorde de velocidade - 44.8 km/h"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Navigator AI",
+    "category": "Autônomo",
+    "weight": "12 kg",
+    "year": "2024",
+    "description": "Robô autônomo com inteligência artificial para navegação e tomada de decisões.",
+    "features": [
+      "Visão computacional",
+      "LIDAR 360°",
+      "IA para pathfinding",
+      "Processador Raspberry Pi 5"
+    ],
+    "achievements": [
+      "1º lugar - Autonomous Challenge 2024",
+      "Prêmio Inovação Tecnológica"
+    ]
+  }
+]
