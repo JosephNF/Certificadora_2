@@ -1,23 +1,5 @@
 [
   {
-    "id": 1,
-    "name": "Titan X-1",
-    "category": "Combate",
-    "weight": "15 kg",
-    "year": "2026",
-    "description": "Robô de combate equipado com sistema de ataque frontal e blindagem reforçada.",
-    "features": [
-      "Blindagem de titânio",
-      "Motor 24V",
-      "Controle remoto 2.4GHz",
-      "Bateria Li-Po 5000mAh"
-    ],
-    "achievements": [
-      "1º lugar - Campeonato Nacional 2025",
-      "Melhor Design - RoboCup 2025"
-    ]
-  },
-  {
     "id": 2,
     "name": "Velocity Pro",
     "category": "Velocidade",

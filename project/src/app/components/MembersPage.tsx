@@ -2,6 +2,8 @@
 
 import { User } from "lucide-react";
 import { useEffect, useState } from "react";
+import leadershipData from "../data/leadership.json";
+import membersData from "../data/members.json";
 
 export function MembersPage() {
   const [leadership, setLeadership] = useState<any[]>([]);
@@ -9,27 +11,9 @@ export function MembersPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const loadData = async () => {
-      try {
-        const [leadershipRes, membersRes] = await Promise.all([
-          fetch('/data/leadership.json'),
-          fetch('/data/members.json'),
-        ]);
-
-        if (leadershipRes.ok && membersRes.ok) {
-          const leadershipData = await leadershipRes.json();
-          const membersData = await membersRes.json();
-          setLeadership(leadershipData);
-          setMembers(membersData);
-        }
-      } catch (error) {
-        console.error('Erro ao carregar dados:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadData();
+    setLeadership(leadershipData);
+    setMembers(membersData);
+    setLoading(false);
   }, []);
 
   if (loading) return <div className="py-16 text-center">Carregando...</div>;
@@ -39,20 +23,15 @@ export function MembersPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
-          <h1 className="text-4xl sm:text-5xl font-bold mb-4">
-            Nossa Equipe
-          </h1>
+          <h1 className="text-4xl sm:text-5xl font-bold mb-4">Nossa Equipe</h1>
           <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-            Conheça os membros dedicados que fazem a Overload
-            acontecer.
+            Conheça os membros dedicados que fazem a Overload acontecer.
           </p>
         </div>
 
         {/* Leadership - 2 cards centered */}
         <div className="mb-16">
-          <h2 className="text-3xl font-bold text-center mb-12">
-            Liderança
-          </h2>
+          <h2 className="text-3xl font-bold text-center mb-12">Liderança</h2>
           <div className="flex justify-center gap-8 flex-wrap">
             {leadership.map((member) => (
               <div
@@ -85,9 +64,7 @@ export function MembersPage() {
 
         {/* General Members - 3 per row */}
         <div>
-          <h2 className="text-3xl font-bold text-center mb-12">
-            Membros
-          </h2>
+          <h2 className="text-3xl font-bold text-center mb-12">Membros</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-items-center">
             {members.map((member) => (
               <div

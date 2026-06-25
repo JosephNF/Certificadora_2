@@ -2,27 +2,16 @@
 
 import { Cpu, Zap, Shield, Settings, Trophy } from "lucide-react";
 import { useEffect, useState } from "react";
+import robotsData from "../data/robots.json";
 
 export function RobotsPage() {
   const [robots, setRobots] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const loadData = async () => {
-      try {
-        const response = await fetch('/data/robots.json');
-        if (response.ok) {
-          const data = await response.json();
-          setRobots(data);
-        }
-      } catch (error) {
-        console.error('Erro ao carregar dados:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadData();
+    // popula o estado a partir do JSON importado (sem fetch)
+    setRobots(robotsData);
+    setLoading(false);
   }, []);
 
   if (loading) return <div className="py-16 text-center">Carregando...</div>;

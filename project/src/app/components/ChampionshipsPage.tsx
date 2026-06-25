@@ -2,6 +2,8 @@
 
 import { Calendar, MapPin, Trophy, Users } from "lucide-react";
 import { useEffect, useState } from "react";
+import upcomingEventsData from "../data/upcomingEvents.json";
+import newsData from "../data/news.json";
 
 export function ChampionshipsPage() {
   const [upcomingEvents, setUpcomingEvents] = useState<any[]>([]);
@@ -9,27 +11,9 @@ export function ChampionshipsPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const loadData = async () => {
-      try {
-        const [eventsRes, newsRes] = await Promise.all([
-          fetch('/data/upcomingEvents.json'),
-          fetch('/data/news.json'),
-        ]);
-
-        if (eventsRes.ok && newsRes.ok) {
-          const eventsData = await eventsRes.json();
-          const newsData = await newsRes.json();
-          setUpcomingEvents(eventsData);
-          setNews(newsData);
-        }
-      } catch (error) {
-        console.error('Erro ao carregar dados:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadData();
+    setUpcomingEvents(upcomingEventsData);
+    setNews(newsData);
+    setLoading(false);
   }, []);
 
   if (loading) return <div className="py-16 text-center">Carregando...</div>;
