@@ -11,7 +11,9 @@ export async function POST(request: Request) {
       phone, 
       websiteEmpresa, 
       objetivos,
-      observacoes 
+      observacoes,
+      areaAtuacao,
+      valorInvestir
     } = body;
 
     //Aqui é a logica que calcula a prioridade do patrocinador
@@ -25,12 +27,30 @@ export async function POST(request: Request) {
 
     if (observacoes && observacoes.trim().length > 20) score += 1;
 
+    if (areaAtuacao === "Materias") {
+      score += 4;
+    } else if (areaAtuacao === "Microcontroladores") {
+      score += 3;
+    } else if (areaAtuacao === "Componentes eletronicos") {
+      score += 2;
+    } else if (areaAtuacao === "Outra") {
+      score += 1;
+    }
+
+    if (valorInvestir === "Mais de 3000") {
+      score += 3;
+    } else if (valorInvestir === "1000 a 3000") {
+      score += 2;
+    } else if (valorInvestir === "Ate 1000") {
+      score += 1;
+    }
+
     let prioridadePatrocinador = "Baixa";
-    if (score >= 7) {
+    if (score >= 13) {
       prioridadePatrocinador = "Maxima";
-    } else if (score >= 5) {
+    } else if (score >= 10) {
       prioridadePatrocinador = "Alta";
-    } else if (score >= 3) {
+    } else if (score >= 6) {
       prioridadePatrocinador = "Normal";
     }
 
@@ -52,7 +72,9 @@ export async function POST(request: Request) {
 
     dadosFormulario.append('entry.1953972763', observacoes || '');
 
-    //continuando a parte de prioridade do patrocinador, adicionando o campo ao formulário do Google
+    dadosFormulario.append('entry.239388856', areaAtuacao || '');
+    dadosFormulario.append('entry.912311608', valorInvestir || '');
+
     dadosFormulario.append('entry.1159954651', prioridadePatrocinador);
 
     console.log("Dados formatados sendo enviados ao Google:", dadosFormulario.toString());

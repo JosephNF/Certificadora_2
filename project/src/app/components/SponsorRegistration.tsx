@@ -13,6 +13,8 @@ export function SponsorRegistration() {
     website: "",
     interests: [] as string[],
     message: "",
+    areaAtuacao: "", 
+    valorInvestir: "",
   });
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -34,6 +36,8 @@ export function SponsorRegistration() {
           websiteEmpresa: formData.website,
           objetivos: formData.interests, 
           observacoes: formData.message,
+          areaAtuacao: formData.areaAtuacao,
+          valorInvestir: formData.valorInvestir,
         }),
       });
 
@@ -53,6 +57,8 @@ export function SponsorRegistration() {
           website: "",
           interests: [],
           message: "",
+          areaAtuacao: "", // Limpa o campo
+          valorInvestir: "",
         });
       } else {
         alert("Houve um erro ao enviar os dados. Tente novamente.");
@@ -363,6 +369,45 @@ export function SponsorRegistration() {
                     </label>
                   ))}
                 </div>
+              </div>
+
+              <div>
+                <label htmlFor="areaAtuacao" className="block text-sm font-medium mb-2">
+                  Área de Atuação da Empresa
+                </label>
+                <select
+                  id="areaAtuacao"
+                  name="areaAtuacao"
+                  required
+                  value={formData.areaAtuacao}
+                  onChange={handleChange}
+                  className="w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-colors"
+                >
+                  <option value="">Selecione uma opção</option>
+                  <option value="Materiais">Materiais</option>
+                  <option value="Componentes eletronicos">Componentes eletrônicos</option>
+                  <option value="Microcontroladores">Microcontroladores</option>
+                  <option value="Outra">Outra</option>
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="valorInvestir" className="block text-sm font-medium mb-2">
+                  Valor Estimado a Investir
+                </label>
+                <select
+                  id="valorInvestir"
+                  name="valorInvestir"
+                  required
+                  value={formData.valorInvestir}
+                  onChange={handleChange}
+                  className="w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-colors"
+                >
+                  <option value="">Selecione uma opção</option>
+                  <option value="Ate 1000">Até R$ 1.000</option>
+                  <option value="1000 a 3000">R$ 1.000 a R$ 3.000</option>
+                  <option value="Mais de 3000">Mais de R$ 3.000</option>
+                </select>
               </div>
 
               <div>
