@@ -14,6 +14,26 @@ export async function POST(request: Request) {
       observacoes 
     } = body;
 
+    //Aqui é a logica que calcula a prioridade do patrocinador
+    let score = 0;
+
+    if (websiteEmpresa && websiteEmpresa.trim() !== "") score += 1;
+
+    if (Array.isArray(objetivos)) {
+      score += objetivos.length;
+    }
+
+    if (observacoes && observacoes.trim().length > 20) score += 1;
+
+    let prioridadePatrocinador = "Baixa";
+    if (score >= 7) {
+      prioridadePatrocinador = "Maxima";
+    } else if (score >= 5) {
+      prioridadePatrocinador = "Alta";
+    } else if (score >= 3) {
+      prioridadePatrocinador = "Normal";
+    }
+
     const GOOGLE_FORMS_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfBIoP8cKpnRGfOW4qyE6as2rchWBcm8oFlqa4AFpuYnFBphw/formResponse";
 
     const dadosFormulario = new URLSearchParams();
@@ -31,6 +51,9 @@ export async function POST(request: Request) {
     }
 
     dadosFormulario.append('entry.1953972763', observacoes || '');
+
+    //continuando a parte de prioridade do patrocinador, adicionando o campo ao formulário do Google
+    dadosFormulario.append('entry.1159954651', prioridadePatrocinador);
 
     console.log("Dados formatados sendo enviados ao Google:", dadosFormulario.toString());
 
