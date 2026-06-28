@@ -19,38 +19,30 @@ export async function POST(request: Request) {
     //Aqui é a logica que calcula a prioridade do patrocinador
     let score = 0;
 
-    if (websiteEmpresa && websiteEmpresa.trim() !== "") score += 1;
-
-    if (Array.isArray(objetivos)) {
-      score += objetivos.length;
-    }
-
-    if (observacoes && observacoes.trim().length > 20) score += 1;
-
     if (areaAtuacao === "Materias") {
-      score += 4;
-    } else if (areaAtuacao === "Microcontroladores") {
       score += 3;
-    } else if (areaAtuacao === "Componentes eletronicos") {
+    } else if (areaAtuacao === "Microcontroladores") {
       score += 2;
-    } else if (areaAtuacao === "Outra") {
+    } else if (areaAtuacao === "Componentes eletronicos") {
       score += 1;
+    } else if (areaAtuacao === "Outra") {
+      score += 0;
     }
 
-    if (valorInvestir === "Mais de 3000") {
+    if (valorInvestir === "Mais de 10.000") {
       score += 3;
-    } else if (valorInvestir === "1000 a 3000") {
+    } else if (valorInvestir === "3.000 a 10.000") {
       score += 2;
-    } else if (valorInvestir === "Ate 1000") {
+    } else if (valorInvestir === "Ate 3.000") {
       score += 1;
     }
 
     let prioridadePatrocinador = "Baixa";
-    if (score >= 13) {
+    if (score == 6) {
       prioridadePatrocinador = "Maxima";
-    } else if (score >= 10) {
+    } else if (score >= 4) {
       prioridadePatrocinador = "Alta";
-    } else if (score >= 6) {
+    } else if (score >= 2) {
       prioridadePatrocinador = "Normal";
     }
 

@@ -404,9 +404,9 @@ export function SponsorRegistration() {
                   className="w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-colors"
                 >
                   <option value="">Selecione uma opção</option>
-                  <option value="Ate 1000">Até R$ 1.000</option>
-                  <option value="1000 a 3000">R$ 1.000 a R$ 3.000</option>
-                  <option value="Mais de 3000">Mais de R$ 3.000</option>
+                  <option value="Ate 3.000">Até R$ 3.000</option>
+                  <option value="3.000 a 10.000">R$ 3.000 a R$ 10.000</option>
+                  <option value="Mais de 10.000">Mais de R$ 10.000</option>
                 </select>
               </div>
 
