@@ -385,8 +385,8 @@ export function SponsorRegistration() {
                 >
                   <option value="">Selecione uma opção</option>
                   <option value="Materiais">Materiais</option>
-                  <option value="Componentes eletronicos">Componentes eletrônicos</option>
                   <option value="Microcontroladores">Microcontroladores</option>
+                  <option value="Componentes eletronicos">Componentes eletrônicos</option>
                   <option value="Outra">Outra</option>
                 </select>
               </div>

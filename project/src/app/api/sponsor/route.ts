@@ -19,7 +19,7 @@ export async function POST(request: Request) {
     //Aqui é a logica que calcula a prioridade do patrocinador
     let score = 0;
 
-    if (areaAtuacao === "Materias") {
+    if (areaAtuacao === "Materiais") {
       score += 3;
     } else if (areaAtuacao === "Microcontroladores") {
       score += 2;
@@ -28,6 +28,8 @@ export async function POST(request: Request) {
     } else if (areaAtuacao === "Outra") {
       score += 0;
     }
+    console.log(areaAtuacao)
+    console.log(score)
 
     if (valorInvestir === "Mais de 10.000") {
       score += 3;
@@ -36,9 +38,11 @@ export async function POST(request: Request) {
     } else if (valorInvestir === "Ate 3.000") {
       score += 1;
     }
+    console.log(valorInvestir)
+    console.log(score)
 
     let prioridadePatrocinador = "Baixa";
-    if (score == 6) {
+    if (score === 6) {
       prioridadePatrocinador = "Maxima";
     } else if (score >= 4) {
       prioridadePatrocinador = "Alta";
